@@ -11,4 +11,4 @@ __pycache__/
 *.db
 *.log
 out/
-IMPLEMENTATION_PLAN.md
+docs/

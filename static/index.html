@@ -23,7 +23,7 @@
         <a href="#catalog" data-nav="catalog" tabindex="0">Catalog</a>
         <a href="#quotes" data-nav="quotes" tabindex="0">Quotations <span id="quote-count" hidden></span></a>
       </nav>
-      <span class="demo-tag"><span data-icon="laptop" aria-hidden="true"></span>Demo catalog</span>
+      <span class="demo-tag">AI sales assistant</span>
     </div>
   </header>
 
@@ -31,37 +31,42 @@
     <div id="alert" role="alert" hidden></div>
     <div id="announce" class="sr-only" aria-live="polite"></div>
     <section id="workspace-page" aria-labelledby="workspace-title">
-      <div class="hero">
-        <div class="hero-copy">
-          <span class="overline hero-label">AI SALES ASSISTANT</span>
-          <h1 id="workspace-title">The buying desk<span>.</span></h1>
-          <p>Tell us what your team needs. Compare laptops that fit your order and leave with an itemized quote.</p>
-          <a id="hero-catalog" class="hero-link" href="#catalog" tabindex="0">Explore the catalog <span data-icon="arrow"></span></a>
-        </div>
-      </div>
-
       <div class="workspace-grid">
         <div class="primary-column">
-          <section class="panel conversation" aria-labelledby="conversation-heading">
-            <div class="panel-title">
-              <div class="heading-with-icon"><span class="icon-box" data-icon="chat"></span><h2 id="conversation-heading">Conversation</h2></div>
+          <section class="panel conversation" aria-labelledby="workspace-title">
+            <div class="desk-topline">
+              <span class="desk-label"><span data-icon="chat"></span>Buying workspace</span>
               <span id="mode" class="mode-tag"></span>
             </div>
-            <div id="dialogue" class="dialogue" tabindex="0" role="region" aria-label="Conversation messages"></div>
-            <div id="starters" class="starters" role="group" aria-label="Example buying briefs" hidden></div>
+            <div class="desk-heading">
+              <h1 id="workspace-title">Plan your laptop order<span>.</span></h1>
+              <p id="desk-intro">Tell us how many laptops you need, your budget and what matters to your team.</p>
+            </div>
+            <div id="dialogue" class="dialogue" tabindex="0" role="region" aria-label="Conversation messages" hidden></div>
             <div id="quick-actions" class="quick-actions"></div>
             <form id="chat-form" class="composer">
               <label for="message" class="sr-only">Message the sales assistant</label>
-              <textarea rows="2" id="message" maxlength="2000" placeholder="Describe your order or ask a follow-up…" required></textarea>
-              <button id="send" type="submit" class="send-button" title="Send message" aria-label="Send message"><span data-icon="send"></span></button>
+              <textarea rows="2" id="message" maxlength="2000" placeholder="We need four laptops for our team…" required></textarea>
+              <button id="send" type="submit" class="send-button" title="Send message" aria-label="Send message">Send <span data-icon="arrow"></span></button>
             </form>
-            <div class="composer-foot"><span id="composing-status" role="status">Enter to send · Shift + Enter for a new line</span><button id="sample" class="text-button" type="button">Try a sample brief <span aria-hidden="true">↗</span></button></div>
+            <div class="composer-foot"><span id="composing-status" role="status">Enter to send · Shift + Enter for a new line</span><button id="desk-review" class="text-button" type="button" hidden></button></div>
+            <div id="examples-section" class="example-shelf" hidden>
+              <h2>Try a sample brief</h2>
+              <div id="starters" class="starters" role="group" aria-label="Example buying briefs"></div>
+            </div>
           </section>
-          <div id="preview-area"></div>
           <section id="results" class="panel results" hidden aria-labelledby="results-title"></section>
+          <div id="preview-area"></div>
         </div>
 
         <aside class="side-column" aria-label="Buying details">
+          <section class="inventory-feature" aria-labelledby="inventory-heading">
+            <div class="inventory-photo" aria-hidden="true"></div>
+            <div class="inventory-copy">
+              <div><h2 id="inventory-heading">Laptop catalog</h2><p id="inventory-summary">Illustrative prices and stock</p></div>
+              <a id="hero-catalog" class="inventory-link" href="#catalog" aria-label="Explore the catalog" tabindex="0"><span data-icon="arrow"></span></a>
+            </div>
+          </section>
           <section class="panel brief" aria-labelledby="brief-heading">
             <div class="panel-title"><div class="heading-with-icon"><span class="icon-box warm" data-icon="sliders"></span><h2 id="brief-heading">Buying brief</h2></div><button type="button" id="edit-brief" class="icon-button" title="Edit buying brief" aria-label="Edit buying brief"><span data-icon="edit"></span></button></div>
             <div id="brief-progress" class="brief-progress"></div>
@@ -90,7 +95,7 @@
       <div class="page-heading"><span class="overline">Fieldwork Supply / Documents</span><h1 id="quotes-title">Your quotations<span>.</span></h1><p>Review what changed between revisions or download the exact quotation you issued.</p></div>
       <div id="quote-list"></div>
     </section>
-    <footer class="footer"><span>Fieldwork Supply</span><a href="https://fieldwork-supply-growathon.vercel.app/demo/fieldwork-demo.mp4">Watch the demo</a><span>Illustrative INR prices and stock</span></footer>
+    <footer class="footer"><span>Fieldwork Supply</span><span>Illustrative INR prices and stock</span></footer>
   </main>
 
   <dialog id="brief-dialog" aria-labelledby="editor-heading">

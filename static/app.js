@@ -62,9 +62,9 @@ const formatIST = (iso, timeOnly = false) => {
 const units = (value, suffix) => value == null ? "Unspecified" : numberFormat.format(value) + " " + suffix;
 const sampleBrief = "We need four laptops for the Accounts team. Budget ₹2.4 lakh. At least 16 GB RAM and a 512 GB SSD minimum. We'd prefer each to weigh at most 1.5 kg.";
 const examples = [
-  {label:"Office team", icon:"people", text:sampleBrief},
-  {label:"Frequent travel", icon:"travel", text:"We need two laptops for travel. Our total budget is ₹120,000. Prefer the lightest laptop."},
-  {label:"Lowest cost", icon:"wallet", text:"We need three laptops for our team. Our budget is ₹160,000 total. We prefer the lowest price."}
+  {label:"Office team", detail:"4 laptops · ₹2.4 lakh", icon:"people", text:sampleBrief},
+  {label:"Frequent travel", detail:"2 laptops · lightest fit", icon:"travel", text:"We need two laptops for travel. Our total budget is ₹120,000. Prefer the lightest laptop."},
+  {label:"Lowest cost", detail:"3 laptops · lowest price", icon:"wallet", text:"We need three laptops for our team. Our budget is ₹160,000 total. We prefer the lowest price."}
 ];
 const preferenceFields = {weight_g:"Weight",price_paise:"Unit price",ram_gb:"RAM",ssd_gb:"SSD"};
 const preferenceModes = {min:"Lowest",max:"Highest",at_most:"At most",under:"Under",at_least:"At least",over:"Over"};
@@ -188,12 +188,11 @@ async function mutate(path, body, options = {}) {
     return false;
   } finally { setBusy(false); }
 }
-function messageNode(role,text,intro=false) {
+function messageNode(role,text) {
   const row = node("div","message" + (role === "buyer" ? " user-message" : ""));
   const avatar = node("div","avatar"); avatar.append(icon(role === "buyer" ? "person":"spark"));
   const copy = node("div");
   copy.append(node("div","speaker",role === "buyer" ? "You" : "Fieldwork Assistant"));
-  if (intro) copy.append(node("p","message-intro","What does your team need?"));
   copy.append(node("p","message-text",text));
   row.append(avatar,copy);
   return row;
@@ -201,16 +200,20 @@ function messageNode(role,text,intro=false) {
 function renderMessages() {
   const panel = $("dialogue"), b = state.brief;
   const started = Boolean(b.quantity || b.team || b.purpose || b.total_paise != null || b.unit_paise != null || b.pending_paise != null || b.flexible || b.ram_gb || b.ssd_gb || b.weight_g || b.unsupported || b.preferences.length);
+  const active = started || transcript.length > 0;
+  $("workspace-page").classList.toggle("active-order",active);
+  $("desk-intro").hidden = active;
+  $("examples-section").hidden = active;
+  panel.hidden = !active;
+  $("message").placeholder = active ? "Ask a follow-up or change a requirement…" : "We need four laptops for our team…";
   panel.replaceChildren();
-  if (!transcript.length) {
-    const defaultText = "Start with the number of laptops, your budget and what matters most. You can also customize an example below.";
-    panel.append(messageNode("assistant",started ? state.question || "Your current brief is ready. You can compare the matches or update a requirement." : defaultText,!started));
-  } else {
+  if (started && !transcript.length) {
+    panel.append(messageNode("assistant",state.question || "Your current brief is ready. You can compare the matches or update a requirement."));
+  } else if (transcript.length) {
     for (const message of transcript) panel.append(messageNode(message.role,message.text));
     if (state.question && !transcript.at(-1).text.includes(state.question)) panel.append(messageNode("assistant",state.question));
   }
   panel.scrollTop = panel.scrollHeight;
-  $("starters").hidden = started || transcript.length > 0;
   const quick = $("quick-actions");
   quick.replaceChildren();
   if (b.pending_paise != null) {
@@ -265,7 +268,10 @@ function renderBrief() {
   const next = $("brief-next");
   next.replaceChildren();
   next.hidden = !state.preview && (Boolean(state.question) || !state.search?.excluded.length && !state.search?.eligible_count);
+  const deskReview = $("desk-review");
+  deskReview.hidden = next.hidden;
   if (!next.hidden) {
+    deskReview.textContent = state.preview ? "Jump to quote ↓" : state.search.eligible_count ? "Jump to matches ↓" : "Jump to alternatives ↓";
     const review = button(state.preview ? "Review quotation" : state.search.eligible_count ? "Review matches" : "Review alternatives","section-link",() => {
       if (state.preview) focusPreview();
       else focusMatches();
@@ -278,6 +284,21 @@ function specList(p) {
   const row = node("div","spec-list");
   for (const spec of [units(p.ram_gb,"GB RAM"),units(p.ssd_gb,"GB SSD"),units(p.weight_g,"g")]) row.append(node("span","",spec));
   return row;
+}
+function tradeoffSummary(matches, quantity) {
+  if (matches.length < 2) return null;
+  const first = matches[0];
+  const cheapest = matches.reduce((best, row) => row.total_paise < best.total_paise ? row : best, first);
+  if (cheapest === first) return null;
+  const note = node("p","tradeoff");
+  note.append(node("strong","","Order comparison"),document.createTextNode(
+    cheapest.product.name + " saves " + rupees(first.total_paise - cheapest.total_paise) +
+    " across " + quantity + (quantity === 1 ? " laptop" : " laptops") + " compared with " + first.product.name + "."
+  ));
+  if (first.product.weight_g != null && cheapest.product.weight_g != null && first.product.weight_g < cheapest.product.weight_g) {
+    note.append(document.createTextNode(" Each " + first.product.name + " is " + units(cheapest.product.weight_g - first.product.weight_g,"g") + " lighter."));
+  }
+  return note;
 }
 function renderResults() {
   const panel = $("results"), search = state.search;
@@ -314,6 +335,8 @@ function renderResults() {
     });
     foot.append(price,select); card.append(foot); list.append(card);
   }
+  const tradeoff = tradeoffSummary(matches,state.brief.quantity);
+  if (tradeoff) panel.append(tradeoff);
   panel.append(list);
   if (matches.length > 1) {
     const details = node("details","exclusions"), summary = node("summary");
@@ -383,7 +406,11 @@ function renderPreview() {
   if (p.issued_revision) heading.append(node("span","revision-mark","Revision " + p.issued_revision));
   card.append(heading,node("p","preview-model",p.product.name + " · " + p.product.sku + (p.brief?.team ? " · Prepared for " + p.brief.team : "")));
   card.append(factGrid([["Quantity",p.quantity],["Unit price",rupees(p.product.price_paise)],["Order total",rupees(p.total_paise)]]));
-  if (p.issued_revision) card.append(quoteLinks(p.issued_revision));
+  if (p.issued_revision) {
+    const actions = quoteLinks(p.issued_revision);
+    actions.append(link("Quote history","#quotes","history-link"));
+    card.append(actions);
+  }
   else {
     card.append(node("p","preview-terms","Confirm to save a seven-day quotation. Stock is checked again when you issue it."));
     const issue = button("Issue quotation","primary-button",async () => {
@@ -454,6 +481,9 @@ function renderQuotes() {
 }
 function render() {
   renderMessages(); renderBrief(); renderPreview(); renderResults(); renderCatalog(); renderQuotes();
+  const prices = state.catalog.filter(product => product.stock > 0).map(product => product.price_paise);
+  $("inventory-summary").textContent = state.catalog.length + (state.catalog.length === 1 ? " model" : " models") +
+    (prices.length ? " · In stock from " + rupees(Math.min(...prices)) : " · Currently out of stock");
   const mode = $("mode");
   mode.replaceChildren();
   mode.title = state.mode || "";
@@ -583,12 +613,16 @@ function useExample(text) {
   $("message").focus();
   $("announce").textContent="Example added to the message field. Edit it or send it to the assistant.";
 }
-for (const example of examples) {
+for (const [index,example] of examples.entries()) {
   const choice = button("","starter",() => useExample(example.text));
-  choice.append(icon(example.icon),document.createTextNode(example.label),icon("arrow"));
+  if (index === 0) choice.id = "sample";
+  choice.setAttribute("aria-label",example.label);
+  const copy = node("span","starter-copy");
+  copy.append(node("strong","",example.label),node("small","",example.detail));
+  choice.append(icon(example.icon),copy,icon("arrow"));
   $("starters").append(choice);
 }
-$("sample").addEventListener("click",() => useExample(sampleBrief));
+$("desk-review").addEventListener("click",() => state?.preview ? focusPreview() : focusMatches());
 $("message").addEventListener("keydown",event => {
   if (event.key === "Enter" && !event.shiftKey && !event.isComposing) { event.preventDefault(); if (!busy) $("chat-form").requestSubmit(); }
 });

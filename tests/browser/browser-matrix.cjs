@@ -158,6 +158,9 @@ async function runMatrix({ base, dir, engines }) {
         assert.equal(await page.locator("#results").isVisible(),false);
         const s = await act(page,"brief",() => keyAction(page,page.getByRole("button",{name:"Whole order",exact:true})));
         assert.deepEqual(productIds(s), ["L-102","L-101"]);
+        const tradeoff = await page.locator("#results .tradeoff").innerText();
+        assert.match(tradeoff, /Ledger 16 saves ₹26,000/);
+        assert.match(tradeoff, /Carry 14 is 320 g lighter/);
         await openDetails(page,/compare eligible models/i);
         const table = page.locator("#results table");
         assert.match(await table.innerText(),/Carry 14/);
@@ -173,6 +176,8 @@ async function runMatrix({ base, dir, engines }) {
         let issued = await act(page,"issue",() => keyAction(page,page.getByRole("button",{name:"Issue quotation",exact:true})));
         const ref = issued.quotes[0].family;
         assert.equal(issued.quotes[0].total_paise,23400000);
+        const historyLink = page.locator("#preview-area").getByRole("link",{name:"Quote history"});
+        assert.equal(await historyLink.getAttribute("href"), "#quotes");
         const [download] = await Promise.all([page.waitForEvent("download"),keyAction(page,page.locator("#preview-area a[download]"))]);
         const file=path.join(dir,engine+"-"+download.suggestedFilename());
         await download.saveAs(file);

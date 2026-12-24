@@ -20,7 +20,7 @@ async function availablePort() {
 async function main() {
   const dir = await fs.mkdtemp(path.join(os.tmpdir(), "fieldwork-ui-"));
   const base = process.env.FIELDWORK_TEST_URL || "http://127.0.0.1:" + await availablePort();
-  const root = path.resolve(__dirname, "..");
+  const root = path.resolve(__dirname, "../..");
   const child = process.env.FIELDWORK_TEST_URL ? null : spawn(process.env.PYTHON || "python",
     ["app.py", "--port", new URL(base).port, "--db", path.join(dir, "demo.sqlite3")],
     { cwd: root, env: { ...process.env, SALES_LANGUAGE_MODE: "local" }, windowsHide: true, stdio: "ignore" });
