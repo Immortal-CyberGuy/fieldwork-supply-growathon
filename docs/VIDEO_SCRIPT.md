@@ -1,57 +1,63 @@
-# Recording script · Fieldwork Supply
+# Fieldwork Supply · The fifth laptop
 
-**Growathon 2026 · Problem 3, AI Sales Assistant · Target runtime 3 minutes**
+**A three-minute screen demo for Growathon 2026, problem 3: AI Sales Assistant**
 
-Open the [live buying workspace](https://fieldwork-supply-growathon.vercel.app) in a fresh private window so the first quote is revision 1. Keep the same window throughout. Paste the three buyer messages below as you reach them. The timings leave room for clicks and short model responses. Only the quoted narration is meant to be spoken.
+Before recording, open the [live app](https://fieldwork-supply-growathon.vercel.app/#catalog) in a fresh private window. In **Catalog**, search for **Carry 14** so its unit price and stock are already on screen. Keep the same private window for the whole take. The blockquotes below are your spoken lines. The two code blocks are buyer messages to send.
 
-### 0:00–0:16 · Give the buyer a real decision
+## 0:00–0:19 · Start with the price tag
 
-**Show** the empty Workspace and the buying brief beside it. Keep the cursor still while introducing the problem.
+**On screen** — Rest the pointer beside the Carry 14’s **₹58,500** unit price. Leave its stock count visible.
 
-**Say** “Four people in Accounts need laptops. Their manager needs to know which models fit the whole order and what price to send to Finance. This is Fieldwork Supply, my entry for Growathon’s AI Sales Assistant problem. I’ll play the buyer.”
+> This laptop costs fifty-eight thousand five hundred rupees. I’ve budgeted for four. My manager asks, “Can we make that five?” How much more should I ask Finance for? Let’s price the order in Fieldwork Supply.
 
-### 0:16–0:42 · Let the assistant ask the question
+## 0:19–0:47 · Give the assistant a real buying brief
 
-**Send** the following message. Leave the clarification on screen long enough to read.
+**On screen** — Open **Workspace**, paste the request and send it. As you speak, point to the RAM and SSD in the buying brief. When the budget question appears, pause for a beat and click **Whole order**.
 
-> We need four laptops for the Accounts team. Budget ₹2.4 lakh. At least 16 GB RAM and a 512 GB SSD minimum. We'd prefer each to weigh at most 1.5 kg.
+```text
+We need four laptops for the Accounts team. Budget ₹2.4 lakh. At least 16 GB RAM and a 512 GB SSD minimum. We'd prefer each to weigh at most 1.5 kg.
+```
 
-**Say** “I gave it the quantity, two minimum specifications and a weight preference. I left one detail open. Is two lakh forty thousand rupees for each machine or for all four? The assistant asks before it recommends anything.”
+> Accounts needs sixteen gigs of memory and a 512-gig SSD in every laptop. Lighter would be nice because people carry them home. Fieldwork picks up on something I left out. Is two lakh forty thousand rupees for each laptop, or for all four together? For all four.
 
-**Reply** with the second message and let the shortlist appear.
+## 0:47–1:13 · Make a choice the buyer can explain
 
-> For all four together.
+**On screen** — Hold on **Order comparison**. Open **Compare eligible models** and point to the **Order total** and **Weight** rows. Choose **Select Carry 14** on the last line.
 
-### 0:42–1:12 · Make the trade-off visible
+> Both models meet our requirements. Ledger saves the team twenty-six thousand rupees across the order. Carry takes 320 grams out of each person’s bag, every day. Four of the lighter ones still fit my budget, so I’ll choose Carry.
 
-**Show** Carry 14 and Ledger 16. Open **Compare eligible models** and point to the order total and weight rows. Then reveal the exclusions and point to Flex 16.
+## 1:13–1:38 · Hand Finance an actual quotation
 
-**Say** “Both models meet the memory and storage requirements. Four Carry 14s cost ₹2,34,000 and each weighs 1.36 kilos. Four Ledger 16s save ₹26,000, but each weighs 1.68 kilos. Ledger still qualifies because weight was a preference. Flex 16 looks promising until you multiply its unit price by four. It is ₹4,000 over budget.”
+**On screen** — In **Quote preview**, click **Issue quotation**, then **View quotation**. In the new tab, show **Prepared for**, the line item and **Total payable**. Let the total sit on screen before returning to the workspace.
 
-### 1:12–1:36 · Put the personalized quote on screen
+> Here’s what I can send to Finance. It’s made out to Accounts. Four Carry laptops come to two lakh thirty-four thousand rupees, and the quote is valid for seven days. That leaves six thousand rupees in my approved budget.
 
-**Click** **Select Carry 14**, then **Issue quotation**. Open **View quotation**. Pause on **Prepared for**, the itemized line and **Total payable**. Return to the original Workspace tab.
+## 1:38–2:12 · Add the fifth person
 
-**Say** “I’ll choose the lighter model. Here is the document I can send to Finance. It names the Accounts team, records their requirements and shows four units at ₹58,500 each. The total is ₹2,34,000, valid for seven days. I can download the quote or print it.”
+**On screen** — Return to the original tab. Send the short correction below. Leave **No exact match** visible for two seconds. Point to the two buttons under **Changes that would work** before clicking either one.
 
-### 1:36–2:07 · Change the order after the quote
+```text
+Actually, five people need one. Same budget.
+```
 
-**Send** the third message. Show **No exact match** and the two proposed changes. Pause before choosing either option.
+> Now my manager wants that fifth laptop. I’ll change just the headcount.
 
-> Actually, five people need one. Same budget.
+*[Pause for the result.]*
 
-**Say** “One more person is joining. Carry has only four units in stock. Even the cheaper Ledger now costs ₹2,60,000 for five. The assistant keeps my requirements and gives me a choice. I can stay at four laptops within budget, or keep all five and approve another ₹20,000.”
+> The catalog has only four Carry laptops. Ledger is the cheapest model with five available that still meets our specs. At fifty-two thousand each, that’s two lakh sixty thousand. Fieldwork gives me a choice. Keep the budget and equip four people, or keep all five and ask Finance for the difference.
 
-### 2:07–2:33 · Show who controls the change
+## 2:12–2:40 · Show what the agent did and what the buyer decides
 
-**Click** the option to **raise the order budget by ₹20,000**, then **Select Ledger 16** and **Issue quotation**. Open **Quotations**. Place both revisions on screen.
+**On screen** — Click **Raise the order budget by ₹20,000…**, then **Select Ledger 16** and **Issue quotation**. Open **Quote history**. Point to revision 2, then to the still-visible revision 1. Keep both on screen during the explanation.
 
-**Say** “The fifth laptop is essential, so I’ll approve the increase. Revision two is five Ledger laptops at ₹52,000 each. Revision one is still here at its original price. The extra budget was ₹20,000. The difference between the two quotes is ₹26,000 because the first order had ₹6,000 left over.”
+> Everyone needs a laptop, so I’ll choose the higher budget and issue the revised quote. Under the hood, Gemini reads the change in headcount. Python checks stock and prices all five from the catalog. Here are both quotes in the history. PostgreSQL keeps the original available alongside the revision.
 
-### 2:33–3:00 · Explain the architecture using the two prices
+## 2:40–3:00 · Answer the opening question
 
-**Show** the two revisions while explaining the calculation. If using a second tab for the [architecture diagram](ARCHITECTURE.md), return to the revision list for the closing sentence.
+**On screen** — On revision 2, point to **₹26,000 more overall**, then to the **₹260,000** total for five Ledger laptops. Hold the frame for a second after the final word.
 
-**Say** “Gemini interprets the buyer’s words. Python on Vercel checks the catalog, ranks eligible models and calculates the prices in integer paise. When I confirm, the app checks stock and price again and saves the quote in PostgreSQL. This demo uses six sample products. The buyer leaves with a recommendation they can explain and a quotation they can actually use.”
+> The quote went up twenty-six thousand. We already had six thousand left. So here’s my answer for Finance. “Please approve another twenty thousand rupees. That equips all five people. Same memory, same storage, slightly heavier laptops. Here’s the revised quote.”
 
-**Presenter’s number cue.** The interface displays ₹234,000 and ₹260,000. In Indian grouping these are ₹2,34,000 and ₹2,60,000. The quote reference and timestamps will be generated for your recording.
+---
+
+**Rehearsal note.** Emphasize **₹20,000** in the final line. The new quote is ₹260,000 and the approved budget is ₹240,000. The first quote left ₹6,000 unspent. If time runs short, use the visible **Order comparison** summary and skip opening the table. Give the no-match result and the revised quotation time to be read. The [architecture guide](ARCHITECTURE.md) has the diagram for follow-up questions.
