@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ q.family }} · Revision {{ q.revision }} · Fieldwork Supply</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f1e8;color:#233729;font:15px/1.5 system-ui,sans-serif}
+main,.tools{width:min(840px,calc(100% - 32px));margin:auto}.tools{padding:19px 0 12px;text-align:right}
+button{background:#254e3d;color:white;border:1px solid #254e3d;padding:9px 16px;border-radius:6px;font:600 14px system-ui;cursor:pointer}
+button:focus-visible{outline:3px solid #a74e28;outline-offset:3px}main{background:#fffef9;border:1px solid #cfd6c6;border-top:5px solid #426345;padding:36px clamp(20px,6vw,57px);margin-bottom:30px}
+header,.line,.amount,.totals{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{font:700 24px Georgia,serif;letter-spacing:-.055em}.brand em{font-style:normal;font-weight:400}
+.ref,.label{font:600 11px/1.5 ui-monospace,Consolas,monospace;letter-spacing:.08em;text-transform:uppercase;color:#4a5d4d}
+h1{font:400 clamp(43px,7vw,64px)/1 Georgia,serif;letter-spacing:-.065em;margin:27px 0 20px}h2{font:600 17px/1.3 system-ui,sans-serif;margin:0 0 8px}
+.meta{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:16px;border-block:1px solid #cdd5c7;padding:14px 0}
+.meta p{margin:4px 0 0;overflow-wrap:anywhere}.meta strong{font-size:16px}.expired{color:#7e4628;font-weight:700}
+section{padding:19px 0;border-bottom:1px solid #d6ddce}.model{font:400 28px/1.2 Georgia,serif;letter-spacing:-.045em}
+.specs,footer{color:#516052}.specs{font-size:13px;margin:6px 0 16px}.amount{margin:5px 0;font-size:14px}
+.total{background:#e7eedc;border:1px solid #d5dfc7;border-radius:7px;padding:13px 16px;margin-top:12px}
+.total strong{font-size:25px;letter-spacing:-.045em;color:#294e37}.facts{margin:0;padding-left:19px}.facts li{padding:2px 0;overflow-wrap:anywhere}
+.details{display:grid;grid-template-columns:1fr 1fr;gap:22px}.details section{border-bottom:none}footer{border-top:1px solid #cfd6c6;padding-top:12px;font-size:12px}
+@media(max-width:620px){main,.tools{width:calc(100% - 16px)}main{padding:24px 16px}.meta{grid-template-columns:1fr 1fr}.meta>div:first-child{grid-column:1/-1}.details{grid-template-columns:1fr;gap:0}.details section+section{padding-top:0}.total strong{font-size:22px}}
+@page{size:A4;margin:14mm}@media print{body,main{background:white}main{width:100%;max-width:none;border:0;border-top:3px solid #426345;margin:0;padding:12px 0 0}.tools{display:none}h1{font-size:46px;margin:17px 0}.meta{grid-template-columns:1.2fr 1fr 1fr}.meta>div:first-child{grid-column:auto}.details{display:grid;grid-template-columns:1fr 1fr;gap:20px}section,.total,.meta{break-inside:avoid}section{padding:14px 0}.details section+section{padding-top:14px}h2{break-after:avoid}.total{print-color-adjust:exact}}
+</style></head>
+<body><div class="tools"><button type="button" onclick="window.print()">Print or save as PDF</button></div>
+<main>
+<header><span class="brand">Fieldwork <em>Supply</em></span><span class="ref">{{ q.family }} / Revision {{ q.revision }}</span></header>
+<h1>Quotation</h1>
+<div class="meta"><div><span class="label">Prepared for</span><p><strong>{{ q.brief.team or 'Purchasing team' }}</strong></p></div>
+<div><span class="label">Issued</span><p>{{ ist(q.issued_at) }}</p></div>
+<div><span class="label">Valid until</span><p>{{ ist(q.expires_at) }}{% if q.expired %} <span class="expired">Expired</span>{% endif %}</p></div></div>
+<section aria-label="Itemized order"><div class="line"><strong class="model">{{ q.product.name }}</strong><span class="ref">{{ q.product.sku }}</span></div>
+<p class="specs">RAM {% if q.product.ram_gb is not none %}{{ q.product.ram_gb }} GB{% else %}unknown{% endif %} · SSD {% if q.product.ssd_gb is not none %}{{ q.product.ssd_gb }} GB{% else %}unknown{% endif %} · Weight {% if q.product.weight_g is not none %}{{ q.product.weight_g }} g{% else %}unknown{% endif %} · {{ q.product.stock }} in stock at issue</p>
+<div class="amount"><span>{{ q.quantity }} × {{ money(q.product.price_paise) }} per laptop</span><strong>{{ money(q.subtotal_paise) }}</strong></div>
+<div class="amount"><span>Additional fees</span><span>{{ money(q.fees_paise) }}</span></div>
+<div class="amount total"><b>Total payable</b><strong>{{ money(q.total_paise) }} INR</strong></div></section>
+<div class="details"><section><h2>Buying brief</h2><ul class="facts">{% for line in q.brief_lines %}<li>{{ line }}</li>{% endfor %}</ul></section>
+<section><h2>Fit for this order</h2><ul class="facts">{% for reason in q.reasons %}<li>{{ reason }}</li>{% endfor %}</ul></section></div>
+<footer>{{ q.terms }} Catalog revision {{ q.catalog_version }}.</footer></main></body></html>

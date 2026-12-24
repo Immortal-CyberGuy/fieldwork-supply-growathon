@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#193d34">
+  <meta name="description" content="Find laptops for your team, compare order costs and prepare a personalized quotation.">
+  <title>Buying workspace · Fieldwork Supply</title>
+  <link rel="icon" href="/static/fieldwork.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main" tabindex="0">Skip to workspace</a>
+  <header class="topbar">
+    <div class="shell nav-shell">
+      <a class="brand" href="#workspace" aria-label="Fieldwork Supply workspace" tabindex="0">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span>Fieldwork <strong>Supply</strong></span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="#workspace" data-nav="workspace" aria-current="page" tabindex="0">Workspace</a>
+        <a href="#catalog" data-nav="catalog" tabindex="0">Catalog</a>
+        <a href="#quotes" data-nav="quotes" tabindex="0">Quotations <span id="quote-count" hidden></span></a>
+      </nav>
+      <span class="demo-tag"><span data-icon="laptop" aria-hidden="true"></span>Demo catalog</span>
+    </div>
+  </header>
+
+  <main class="shell main" id="main" tabindex="-1">
+    <div id="alert" role="alert" hidden></div>
+    <div id="announce" class="sr-only" aria-live="polite"></div>
+    <section id="workspace-page" aria-labelledby="workspace-title">
+      <div class="hero">
+        <div class="hero-copy">
+          <span class="overline hero-label">AI SALES ASSISTANT</span>
+          <h1 id="workspace-title">The buying desk<span>.</span></h1>
+          <p>Tell us what your team needs. Compare laptops that fit your order and leave with an itemized quote.</p>
+          <a id="hero-catalog" class="hero-link" href="#catalog" tabindex="0">Explore the catalog <span data-icon="arrow"></span></a>
+        </div>
+      </div>
+
+      <div class="workspace-grid">
+        <div class="primary-column">
+          <section class="panel conversation" aria-labelledby="conversation-heading">
+            <div class="panel-title">
+              <div class="heading-with-icon"><span class="icon-box" data-icon="chat"></span><h2 id="conversation-heading">Conversation</h2></div>
+              <span id="mode" class="mode-tag"></span>
+            </div>
+            <div id="dialogue" class="dialogue" tabindex="0" role="region" aria-label="Conversation messages"></div>
+            <div id="starters" class="starters" role="group" aria-label="Example buying briefs" hidden></div>
+            <div id="quick-actions" class="quick-actions"></div>
+            <form id="chat-form" class="composer">
+              <label for="message" class="sr-only">Message the sales assistant</label>
+              <textarea rows="2" id="message" maxlength="2000" placeholder="Describe your order or ask a follow-up…" required></textarea>
+              <button id="send" type="submit" class="send-button" title="Send message" aria-label="Send message"><span data-icon="send"></span></button>
+            </form>
+            <div class="composer-foot"><span id="composing-status" role="status">Enter to send · Shift + Enter for a new line</span><button id="sample" class="text-button" type="button">Try a sample brief <span aria-hidden="true">↗</span></button></div>
+          </section>
+          <div id="preview-area"></div>
+          <section id="results" class="panel results" hidden aria-labelledby="results-title"></section>
+        </div>
+
+        <aside class="side-column" aria-label="Buying details">
+          <section class="panel brief" aria-labelledby="brief-heading">
+            <div class="panel-title"><div class="heading-with-icon"><span class="icon-box warm" data-icon="sliders"></span><h2 id="brief-heading">Buying brief</h2></div><button type="button" id="edit-brief" class="icon-button" title="Edit buying brief" aria-label="Edit buying brief"><span data-icon="edit"></span></button></div>
+            <div id="brief-progress" class="brief-progress"></div>
+            <dl id="brief-fields" class="brief-fields"></dl>
+            <div id="brief-next" class="brief-next" hidden></div>
+          </section>
+          <details id="activity" class="panel activity">
+            <summary><span class="heading-with-icon"><span class="plain-icon" data-icon="activity"></span>Session activity</span><span class="chevron" aria-hidden="true">⌄</span></summary>
+            <ol id="events"></ol>
+          </details>
+        </aside>
+      </div>
+    </section>
+
+    <section id="catalog-page" aria-labelledby="catalog-title" hidden>
+      <div class="page-heading"><span class="overline">Fieldwork Supply / Inventory</span><h1 id="catalog-title">Laptop catalog<span>.</span></h1><p>Compare specifications, final unit prices and stock across the sample inventory.</p></div>
+      <div class="catalog-tools">
+        <label class="search-field"><span data-icon="search"></span><span class="sr-only">Search catalog</span><input id="catalog-search" type="search" placeholder="Search model or SKU"></label>
+        <label class="stock-filter"><input id="stock-only" type="checkbox"> In stock only</label>
+        <label class="catalog-sort"><span>Sort by</span><select id="catalog-sort"><option value="sku">Catalog order</option><option value="price_paise">Lowest price</option><option value="weight_g">Lightest first</option><option value="stock">Most in stock</option></select></label>
+        <span id="catalog-count" aria-live="polite"></span>
+      </div>
+      <div class="catalog-grid" id="catalog-grid"></div>
+    </section>
+    <section id="quotes-page" aria-labelledby="quotes-title" hidden>
+      <div class="page-heading"><span class="overline">Fieldwork Supply / Documents</span><h1 id="quotes-title">Your quotations<span>.</span></h1><p>Review what changed between revisions or download the exact quotation you issued.</p></div>
+      <div id="quote-list"></div>
+    </section>
+    <footer class="footer"><span>Fieldwork Supply</span><a href="https://fieldwork-supply-growathon.vercel.app/demo/fieldwork-demo.mp4">Watch the demo</a><span>Illustrative INR prices and stock</span></footer>
+  </main>
+
+  <dialog id="brief-dialog" aria-labelledby="editor-heading">
+    <form id="brief-form">
+      <div class="dialog-head"><div><span class="overline">BUYING REQUIREMENTS</span><h2 id="editor-heading">Edit your brief</h2></div><button id="cancel-editor" type="button" class="icon-button" aria-label="Close buying brief"><span data-icon="close"></span></button></div>
+      <div class="form-content">
+        <fieldset><legend>Order details</legend><div class="form-grid">
+          <label>Quantity<input type="number" name="quantity" min="1" step="1" placeholder="Number of laptops"></label>
+          <label>Team or buyer label<input type="text" name="team" maxlength="120" placeholder="Accounts team"></label>
+          <label class="wide">Purpose<input type="text" name="purpose" maxlength="240" placeholder="What will the team use them for?"></label>
+        </div></fieldset>
+        <fieldset><legend>Budget</legend>
+          <label class="check"><input type="checkbox" name="flexible"> My budget is flexible</label>
+          <div id="pending-budget" hidden></div>
+          <div class="form-grid" id="budget-fields"></div>
+        </fieldset>
+        <fieldset><legend>Required specifications</legend><div class="form-grid" id="spec-fields"></div>
+          <label class="wide extra-field">Other mandatory requirement<input type="text" name="unsupported" maxlength="240" placeholder="e.g. verified battery life"><small>Unverified requirements pause recommendations until resolved.</small></label>
+        </fieldset>
+        <fieldset><legend>Preferences, in priority order</legend><div id="pref-rows"></div><button type="button" id="add-pref" class="soft-button">+ Add preference</button></fieldset>
+        <p id="editor-error" role="alert" hidden></p>
+      </div>
+      <div class="dialog-foot"><button id="discard-editor" class="soft-button" type="button">Cancel</button><button type="submit" id="save-brief" class="primary-button">Save brief</button></div>
+    </form>
+  </dialog>
+  <noscript>This workspace requires JavaScript to update your buying brief and prepare a quotation.</noscript>
+</body>
+</html>

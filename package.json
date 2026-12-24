@@ -1,0 +1,12 @@
+{
+  "name": "fieldwork-supply-browser-tests",
+  "private": true,
+  "scripts": {
+    "test:e2e": "node tests/browser.cjs",
+    "test:e2e:all": "node tests/browser.cjs --all"
+  },
+  "devDependencies": {
+    "axe-core": "4.10.3",
+    "playwright": "1.61.1"
+  }
+}

@@ -1,0 +1,14 @@
+instance/
+.env
+.env.*
+.venv/
+node_modules/
+.git/
+tests/
+test-results/
+__pycache__/
+*.sqlite3*
+*.db
+*.log
+out/
+IMPLEMENTATION_PLAN.md

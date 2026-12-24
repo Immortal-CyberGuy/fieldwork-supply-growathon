@@ -1,0 +1,8 @@
+[
+  {"sku": "L-101", "name": "Ledger 16", "ram_gb": 16, "ssd_gb": 512, "weight_g": 1680, "stock": 8, "price_paise": 5200000, "version": 1},
+  {"sku": "L-102", "name": "Carry 14", "ram_gb": 16, "ssd_gb": 512, "weight_g": 1360, "stock": 4, "price_paise": 5850000, "version": 1},
+  {"sku": "L-103", "name": "Studio 32", "ram_gb": 32, "ssd_gb": 1024, "weight_g": 1820, "stock": 3, "price_paise": 7200000, "version": 1},
+  {"sku": "L-104", "name": "Entry 8", "ram_gb": 8, "ssd_gb": 256, "weight_g": 1440, "stock": 12, "price_paise": 4250000, "version": 1},
+  {"sku": "L-105", "name": "Road 16", "ram_gb": 16, "ssd_gb": 512, "weight_g": 1280, "stock": 0, "price_paise": 5600000, "version": 1},
+  {"sku": "L-106", "name": "Flex 16", "ram_gb": 16, "ssd_gb": 1024, "weight_g": 1480, "stock": 6, "price_paise": 6100000, "version": 1}
+]

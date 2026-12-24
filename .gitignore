@@ -1,0 +1,16 @@
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+*.py[cod]
+instance/
+*.sqlite3*
+*.db
+out/
+node_modules/
+*.log
+
+.vercel
+test-results/
+.coverage*
