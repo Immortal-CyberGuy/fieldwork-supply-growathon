@@ -81,7 +81,7 @@ async function main() {
       keyboardActivate(page.getByRole("link", { name: "Download HTML" }).first())]);
     if (await download.failure()) {
       const check = await context.request.get(download.url());
-      throw Error(`Browser download failed (${await download.failure()}) for ${download.url()}; direct response ${check.status()} ${JSON.stringify(check.headers())}, ${(await check.body()).length} bytes.`);
+      throw Error(`Browser download failed (${await download.failure()}) for ${download.url()}; direct response ${check.status()} ${check.headers()["content-type"]}, ${(await check.body()).length} bytes.`);
     }
     const file = path.join(dir, download.suggestedFilename());
     await download.saveAs(file);
