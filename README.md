@@ -44,7 +44,7 @@ python -m venv .venv
 npm ci
 npx playwright install chromium firefox webkit
 $env:PYTHON = (Resolve-Path '.\.venv\Scripts\python.exe').Path
-npm run test:e2e
+npm run test:e2e:all
 ```
 
 The offline suite has no dependency on the production database or a model key. The matching oracle compares the implementation with independently enumerated choices. The browser suite exercises the rendered UI and downloads. One test intentionally fails a database write and expects the warning.
@@ -53,6 +53,7 @@ For a live acceptance run, the following command creates fresh synthetic buyers 
 
 ```powershell
 .\.venv\Scripts\python.exe tests/live_deployment.py https://fieldwork-supply-growathon.vercel.app --require-live
+node tests/browser-production.cjs https://fieldwork-supply-growathon.vercel.app
 .\.venv\Scripts\python.exe tests/live_language_eval.py
 ```
 

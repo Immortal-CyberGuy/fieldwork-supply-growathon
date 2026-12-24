@@ -3,14 +3,23 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs/promises");
 const os = require("node:os");
 const path = require("node:path");
+const net = require("node:net");
 const { spawn } = require("node:child_process");
 const { setTimeout: delay } = require("node:timers/promises");
 const { chromium } = require("playwright");
 const { runMatrix } = require("./browser-matrix.cjs");
 
+async function availablePort() {
+  const server = net.createServer();
+  await new Promise((resolve,reject) => server.once("error",reject).listen(0,"127.0.0.1",resolve));
+  const port = server.address().port;
+  await new Promise((resolve,reject) => server.close(err=>err ? reject(err) : resolve()));
+  return port;
+}
+
 async function main() {
   const dir = await fs.mkdtemp(path.join(os.tmpdir(), "fieldwork-ui-"));
-  const base = process.env.FIELDWORK_TEST_URL || "http://127.0.0.1:18037";
+  const base = process.env.FIELDWORK_TEST_URL || "http://127.0.0.1:" + await availablePort();
   const root = path.resolve(__dirname, "..");
   const child = process.env.FIELDWORK_TEST_URL ? null : spawn(process.env.PYTHON || "python",
     ["app.py", "--port", new URL(base).port, "--db", path.join(dir, "demo.sqlite3")],
@@ -108,7 +117,9 @@ async function main() {
     console.log("Browser checks passed: conversation, catalog, editor, revisions, offline download, A4 print, mobile layout and session isolation.");
     await browser.close();
     browser = null;
-    const engines = process.argv.includes("--all") ? ["chromium", "firefox", "webkit"] : ["chromium"];
+    const requested = process.argv.find(arg=>arg.startsWith("--engine="));
+    const engines = requested ? [requested.slice("--engine=".length)] :
+      process.argv.includes("--all") ? ["chromium", "firefox", "webkit"] : ["chromium"];
     await runMatrix({ base, dir, engines });
   } finally {
     if (browser) await browser.close();

@@ -81,4 +81,9 @@ async function main() {
   try {
     const target=process.argv[3];
     if (!target || target==="desktop") await smoke(url,chromium,{width:1440,height:900},dir);
-    if (!target || target==="mobile") await smoke(url,webkit,{w
+    if (!target || target==="mobile") await smoke(url,webkit,{width:390,height:844},dir);
+    if (target && !["desktop","mobile"].includes(target)) throw Error("Choose desktop, mobile, or omit the argument to run both.");
+  } finally { await fs.rm(dir,{recursive:true,force:true,maxRetries:3}); }
+}
+
+main().catch(e=>{console.error(e);process.exitCode=1;});
